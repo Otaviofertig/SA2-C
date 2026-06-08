@@ -9,8 +9,8 @@ typedef struct No {
 
 No *criarNo(int valor);
 No *inserirNaArvore(No *raiz, int valor);
-int  buscarNaArvore(No *raiz, int valor, long long *comparacoes);
-long long alturaArvore(No *raiz);
+int  buscarNaArvore(No *raiz, int valor, int *comparacoes);
+int  alturaArvore(No *raiz);
 void liberarArvore(No *raiz);
 
 #endif

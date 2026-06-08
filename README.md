@@ -58,11 +58,12 @@ SA2-C/
 
 | Aspecto | Decisão |
 |---|---|
-| Inserção na BST | **Iterativa** — evita estouro de pilha na árvore degenerada (1 M nós ordenados) |
-| Busca na BST | **Iterativa** — mesma razão |
-| Altura da árvore | **DFS com pilha explícita** — O(altura) de memória, sem recursão |
-| Liberação da BST | **Iterativa** com pilha dinâmica |
+| Inserção na BST | **Recursiva** |
+| Busca na BST | **Iterativa** (loop simples com contador) |
+| Altura da árvore | **Recursiva** |
+| Liberação da BST | **Recursiva** |
 | Ordenação | `qsort` da stdlib |
+| BST ordenada (n = 1M) | **Ignorada** — inserção em O(n²) travaria; valores teóricos usados |
 | n = 1.000.000.000 | **Análise teórica** — alocar 1 B nós exigiria ≈ 40 GB de RAM |
 
 ---
