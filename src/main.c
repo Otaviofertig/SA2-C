@@ -14,7 +14,7 @@ void embaralhar(int *v, int n) {
     }
 }
 
-void executarExperimento(int n, int ordenado, FILE *csv) {
+void executarExperimento(int n, int ordenado) {
     const char *tipo = ordenado ? "Ordenados" : "Embaralhados";
 
     printf("\n=== n = %d | %s ===\n", n, tipo);
@@ -28,7 +28,6 @@ void executarExperimento(int n, int ordenado, FILE *csv) {
     for (int i = 0; i < n; i++) vetOrdem[i] = vetor[i];
     qsort(vetOrdem, n, sizeof(int), comparar);
 
-    /* BST ordenada com n grande: insercao em O(n^2), inviavel na pratica */
     No *raiz = NULL;
     int altura = n;
 
@@ -64,10 +63,6 @@ void executarExperimento(int n, int ordenado, FILE *csv) {
 
         printf("  %-13s %10d  %10d  %10d%s\n",
                desc[t], cs, cb, ca, raiz ? "" : " (T)");
-
-        fprintf(csv, "%d,%s,%s,%d,%d,%d,%s,%d\n",
-                n, tipo, desc[t], cs, cb, ca,
-                raiz ? "medido" : "teorico", altura);
     }
 
     liberarArvore(raiz);
@@ -75,7 +70,7 @@ void executarExperimento(int n, int ordenado, FILE *csv) {
     free(vetOrdem);
 }
 
-void analiseTeorica1B(FILE *csv) {
+void analiseTeorica1B(void) {
     printf("\n=== n = 1.000.000.000 (teorico) ===\n");
     printf("  Nao executado: 1 bilhao de nos exigiria ~40 GB de RAM.\n\n");
 
@@ -92,27 +87,13 @@ void analiseTeorica1B(FILE *csv) {
     printf("    Sequencial (fim): %lld comparacoes\n", n);
     printf("    Binaria:          %d comparacoes  [log2(n)+1]\n", bin);
     printf("    BST (fim):        ~%d comparacoes  [2*log2(n)]\n", h);
-
-    fprintf(csv, "%lld,Ordenados(T),fim,%lld,%d,%lld,teorico,%lld\n", n, n, bin, n, n);
-    fprintf(csv, "%lld,Embaralhados(T),fim,%lld,%d,%d,teorico,%d\n",  n, n, bin, h, h);
 }
 
 int main(void) {
-    FILE *csv = fopen("resultados/resultados.csv", "w");
-    if (csv == NULL) {
-        printf("Erro ao abrir resultados/resultados.csv\n");
-        return 1;
-    }
-
-    fprintf(csv, "Tamanho,Tipo,Posicao,Seq_Comp,Bin_Comp,Arv_Comp,Arv_Status,Altura\n");
-
-    executarExperimento(100,     1, csv);
-    executarExperimento(100,     0, csv);
-    executarExperimento(1000000, 1, csv);
-    executarExperimento(1000000, 0, csv);
-    analiseTeorica1B(csv);
-
-    fclose(csv);
-    printf("\nResultados salvos em: resultados/resultados.csv\n");
+    executarExperimento(100,     1);
+    executarExperimento(100,     0);
+    executarExperimento(1000000, 1);
+    executarExperimento(1000000, 0);
+    analiseTeorica1B();
     return 0;
 }

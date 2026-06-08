@@ -29,7 +29,7 @@ Ou passo a passo:
 
 ```bash
 make            # compila -> gera ./experimento (ou experimento.exe)
-./experimento   # executa os experimentos e salva resultados/resultados.csv
+./experimento   # executa os experimentos e exibe os resultados na tela
 ```
 
 ---
@@ -45,7 +45,6 @@ SA2-C/
 │   ├── buscas.c      # busca sequencial e binária
 │   └── buscas.h
 ├── resultados/
-│   ├── resultados.csv
 │   ├── grafico_comparacoes.txt
 │   └── grafico_altura_arvore.txt
 ├── Makefile
