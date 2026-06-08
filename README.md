@@ -18,7 +18,6 @@ Cada estratégia é avaliada pela quantidade de comparações, tempo de execuç�
 
 - `gcc` (MinGW no Windows ou GCC no Linux/macOS)
 - `make`
-- `python3` com `matplotlib` (para os gráficos)
 
 ### Compilar e executar
 
@@ -33,16 +32,6 @@ make            # compila -> gera ./experimento (ou experimento.exe)
 ./experimento   # executa os experimentos e salva resultados/resultados.csv
 ```
 
-### Gerar os gráficos
-
-```bash
-make graficos
-# ou
-python graficos/gerar_graficos.py
-```
-
-Os gráficos são salvos em `resultados/grafico_comparacoes.png` e `resultados/grafico_altura_arvore.png`.
-
 ---
 
 ## Estrutura do repositório
@@ -51,16 +40,14 @@ Os gráficos são salvos em `resultados/grafico_comparacoes.png` e `resultados/g
 SA2-C/
 ├── src/
 │   ├── main.c        # experimentos e ponto de entrada
-│   ├── arvore.c      # BST: inserção, busca, altura, liberação, DOT
+│   ├── arvore.c      # BST: inserção, busca, altura, liberação
 │   ├── arvore.h
 │   ├── buscas.c      # busca sequencial e binária
 │   └── buscas.h
-├── graficos/
-│   └── gerar_graficos.py
 ├── resultados/
 │   ├── resultados.csv
-│   ├── grafico_comparacoes.png
-│   └── grafico_altura_arvore.png
+│   ├── grafico_comparacoes.txt
+│   └── grafico_altura_arvore.txt
 ├── Makefile
 └── README.md
 ```
@@ -127,7 +114,6 @@ SA2-C/
 ## Gráficos
 
 Os gráficos estão disponíveis em formato texto (ASCII) na pasta `resultados/`.
-Para gerar versões PNG (requer Python 3 + matplotlib): `make graficos`
 
 ### Gráfico 1 — Comparações por algoritmo
 

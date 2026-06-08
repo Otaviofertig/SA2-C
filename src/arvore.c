@@ -105,35 +105,3 @@ void liberarArvore(No *raiz) {
     free(pilha);
 }
 
-/* Exporta a árvore no formato DOT para visualização com Graphviz */
-void exportarDot(No *raiz, const char *arquivo) {
-    if (!raiz) return;
-    FILE *f = fopen(arquivo, "w");
-    if (!f) return;
-
-    fprintf(f, "digraph Arvore {\n");
-    fprintf(f, "    node [shape=circle fontsize=10];\n");
-
-    /* BFS — fila de tamanho fixo suficiente para árvores pequenas */
-    No **fila = malloc(sizeof(No *) * 8192);
-    if (!fila) { fclose(f); return; }
-
-    int ini = 0, fim = 0;
-    fila[fim++] = raiz;
-
-    while (ini < fim && fim < 8190) {
-        No *cur = fila[ini++];
-        if (cur->esq) {
-            fprintf(f, "    %d -> %d;\n", cur->valor, cur->esq->valor);
-            fila[fim++] = cur->esq;
-        }
-        if (cur->dir) {
-            fprintf(f, "    %d -> %d;\n", cur->valor, cur->dir->valor);
-            fila[fim++] = cur->dir;
-        }
-    }
-
-    fprintf(f, "}\n");
-    free(fila);
-    fclose(f);
-}

@@ -73,13 +73,6 @@ static void executarExperimento(int n, int ordenado, FILE *csv) {
         double t_alt = (double)(clock() - t0) / CLOCKS_PER_SEC;
         printf("  Altura da arvore: %lld  (calc. em %.3f s)\n", altura, t_alt);
 
-        if (n <= 100) {
-            char dotfile[128];
-            snprintf(dotfile, sizeof(dotfile), "resultados/arvore_%d_%s.dot",
-                     n, ordenado ? "ord" : "emb");
-            exportarDot(raiz, dotfile);
-            printf("  Arvore exportada: %s\n", dotfile);
-        }
     } else {
         /* Para BST ordenada grande, height = n (lista) */
         printf("  Altura da arvore (teorica): %lld\n", altura);
