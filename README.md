@@ -82,8 +82,6 @@ SA2-C/
 
 ## Tabela de resultados
 
-> Os valores abaixo foram obtidos na execução real do programa. Preencha com os valores do seu ambiente após rodar `./experimento`.
-
 ### n = 100
 
 | Tipo | Posição | Seq. Comp. | Bin. Comp. | Arv. Comp. | Altura BST |
@@ -128,13 +126,46 @@ SA2-C/
 
 ## Gráficos
 
+Os gráficos estão disponíveis em formato texto (ASCII) na pasta `resultados/`.
+Para gerar versões PNG (requer Python 3 + matplotlib): `make graficos`
+
 ### Gráfico 1 — Comparações por algoritmo
 
-![Comparacoes por algoritmo](resultados/grafico_comparacoes.png)
+Arquivo: [resultados/grafico_comparacoes.txt](resultados/grafico_comparacoes.txt)
+
+```
+Escala logarítmica — n = 1.000.000
+
+EMBARALHADOS
+inicio   Seq ██████████████████████████████████████████░░░░░░░░  77.367
+         Bin ███████████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░      18
+         BST ███████████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░      19
+
+fim      Seq ██████████████████████████████████████████████████  890.165
+         Bin ███████████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░      20
+         BST ███████████████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░      57
+
+ORDENADOS (BST teórica — árvore degenerada)
+fim      Seq ██████████████████████████████████████████████████  900.000
+         Bin ███████████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░      20
+         BST ██████████████████████████████████████████████████  900.000 *
+```
 
 ### Gráfico 2 — Altura da árvore BST
 
-![Altura da arvore](resultados/grafico_altura_arvore.png)
+Arquivo: [resultados/grafico_altura_arvore.txt](resultados/grafico_altura_arvore.txt)
+
+```
+Escala logarítmica
+
+n=100    Ordenados    █████████████████░  100
+n=100    Embaralhados █████████░           11
+
+n=1M     Ordenados    ██████████████████████████████████████████████████  1.000.000 *
+n=1M     Embaralhados ████████████████░    75
+
+* valor teórico (BST ordenada = lista encadeada, altura = n)
+```
 
 ---
 

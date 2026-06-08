@@ -1,0 +1,38 @@
+GRÁFICO 2 — Altura da Árvore BST por Configuração
+Escala logarítmica  |  cada bloco (█) representa ~0,12 em log₁₀
+Referência: 50 blocos = 1.000.000 (log₁₀ = 6,0)
+
+─────────────────────────────────────────────────────────────────────────────
+Configuração                   Altura   Barras (escala log₁₀)
+─────────────────────────────────────────────────────────────────────────────
+n=100       Ordenados              100  █████████████████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+n=100       Embaralhados            11  █████████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+
+n=1.000.000 Ordenados *      1.000.000  ██████████████████████████████████████████████████
+n=1.000.000 Embaralhados            75  ████████████████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+
+* valor teórico — BST ordenada não construída (O(n²) inserção inviável)
+─────────────────────────────────────────────────────────────────────────────
+
+RELAÇÃO ESPERADA PELA TEORIA
+─────────────────────────────────────────────────────────────────────────────
+Inserção ordenada  → altura = n       (árvore degenerada = lista encadeada)
+Inserção aleatória → altura ≈ 4,3·ln(n) (árvore aproximadamente balanceada)
+
+  n=100  teorico embaralhado: 4,3 · ln(100)  ≈ 19,8  |  medido: 11
+  n=1M   teorico embaralhado: 4,3 · ln(10⁶) ≈ 59,4  |  medido: 75
+
+  (A altura medida varia conforme a semente de embaralhamento; ambos os
+   valores estão dentro da faixa esperada para BSTs aleatórias.)
+
+─────────────────────────────────────────────────────────────────────────────
+COMPARAÇÃO DIRETA
+─────────────────────────────────────────────────────────────────────────────
+  n=100  ordenado vs embaralhado:  100 / 11  ≈  9,1×  mais alto
+  n=1M   ordenado vs embaralhado:  1.000.000 / 75  ≈  13.333×  mais alto
+
+A árvore com dados ordenados tem altura proporcional a n;
+a árvore com dados embaralhados tem altura proporcional a log(n).
+Essa diferença explica diretamente a diferença no número de comparações:
+busca em BST ordenada ≈ sequencial; busca em BST embaralhada ≈ binária.
+─────────────────────────────────────────────────────────────────────────────
